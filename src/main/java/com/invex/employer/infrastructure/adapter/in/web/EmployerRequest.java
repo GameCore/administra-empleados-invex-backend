@@ -5,6 +5,7 @@ import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 
 public record EmployerRequest(
+        Long id,
         @NotBlank(message = "First name is required")
         String firstName,
         String secondName,

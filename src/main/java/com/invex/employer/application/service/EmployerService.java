@@ -3,14 +3,13 @@ package com.invex.employer.application.service;
 import com.invex.employer.application.port.in.EmployerUseCase;
 import com.invex.employer.application.port.out.EmployerRepositoryPort;
 import com.invex.employer.domain.exception.EmployerException;
-import com.invex.employer.domain.exception.EmployerNotFoundException;
 import com.invex.employer.domain.model.Employer;
 
 import java.util.List;
 
 public class EmployerService implements EmployerUseCase {
 
-    final private EmployerRepositoryPort employerRepositoryPort;
+     private final EmployerRepositoryPort employerRepositoryPort;
 
     public EmployerService(EmployerRepositoryPort employerRepositoryPort){
         this.employerRepositoryPort = employerRepositoryPort;
@@ -36,6 +35,7 @@ public class EmployerService implements EmployerUseCase {
     public Employer update(Long id, Employer employer) {
         Employer existing = getEmployerById(id);
         Employer updated = new Employer(
+                existing.id(),
                 employer.firstName() != null ? employer.firstName() : existing.firstName(),
                 employer.secondName() != null ? employer.secondName() : existing.secondName(),
                 employer.paternalSurname() != null ? employer.paternalSurname() : existing.paternalSurname(),
@@ -51,9 +51,22 @@ public class EmployerService implements EmployerUseCase {
     }
     @Override
     public void deleteById(Long id) {
-        employerRepositoryPort.deleteById(id);
+        Employer existing = getEmployerById(id);
+        Employer inactivated = new Employer(
+                existing.id(),
+                existing.firstName(),
+                existing.secondName(),
+                existing.paternalSurname(),
+                existing.maternalSurname(),
+                existing.age(),
+                existing.female(),
+                existing.dateBirth(),
+                existing.position(),
+                existing.registrationDate(),
+                false
+        );
+        employerRepositoryPort.save(inactivated);
     }
-
     @Override
     public List<Employer> searchByName(String name) {
         var employers = employerRepositoryPort.findByFirstNameContainingIgnoreCase(name);

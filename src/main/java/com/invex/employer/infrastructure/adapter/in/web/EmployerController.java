@@ -91,6 +91,7 @@ public class EmployerController {
 
     private Employer toDomain(EmployerRequest request) {
         return new Employer(
+                request.id(),
                 request.firstName(),
                 request.secondName(),
                 request.paternalSurname(),

@@ -3,6 +3,7 @@ package com.invex.employer.domain.model;
 import java.time.LocalDate;
 
 public record Employer(
+        Long id,
         String firstName,
         String secondName,
         String paternalSurname,
