@@ -8,9 +8,8 @@ import java.util.Optional;
 public interface EmployerRepositoryPort {
     Employer save(Employer employer);
     List<Employer> saveAll(List<Employer> employers);
-    List<Employer> findAll();
-    Optional<Employer> findById(Long id);
-    boolean existsById(Long id);
+    List<Employer> findAllActive();
+    Optional<Employer> findActiveById(Long id);
+    List<Employer> searchActiveByName(String name);
     void deleteById(Long id);
-    List<Employer> findByFirstNameContainingIgnoreCase(String name);
 }

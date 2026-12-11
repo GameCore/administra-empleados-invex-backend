@@ -35,21 +35,16 @@ public class EmployerPersistenceAdapter implements EmployerRepositoryPort {
     }
 
     @Override
-    public List<Employer> findAll() {
-        return employerRepository.findAll().stream()
+    public List<Employer> findAllActive() {
+        return employerRepository.findAllByStateTrue().stream()
                 .map(this::toDomain)
                 .toList();
     }
 
     @Override
-    public Optional<Employer> findById(Long id) {
-        return employerRepository.findById(id).map(this::toDomain);
-    }
+    public Optional<Employer> findActiveById(Long id) {
+        return employerRepository.findByIdAndStateTrue(id).map(this::toDomain);    }
 
-    @Override
-    public boolean existsById(Long id) {
-        return employerRepository.existsById(id);
-    }
 
     @Override
     public void deleteById(Long id) {
@@ -57,8 +52,8 @@ public class EmployerPersistenceAdapter implements EmployerRepositoryPort {
     }
 
     @Override
-    public List<Employer> findByFirstNameContainingIgnoreCase(String name) {
-        return employerRepository.findByFirstNameContainingIgnoreCase(name).stream()
+    public List<Employer> searchActiveByName(String name) {
+        return employerRepository.findByFirstNameContainingIgnoreCaseAndStateTrue(name).stream()
                 .map(this::toDomain)
                 .toList();
     }

@@ -1,5 +1,6 @@
 package com.invex.employer.infrastructure.adapter.in.web;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
@@ -21,6 +22,7 @@ public record EmployerRequest(
         String female,
         @NotNull(message = "Date of birth is required")
         @Past(message = "Date of birth must be in the past")
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy")
         LocalDate dateBirth,
         @NotBlank(message = "Position is required")
         String position

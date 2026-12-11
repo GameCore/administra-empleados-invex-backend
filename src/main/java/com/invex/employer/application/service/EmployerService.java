@@ -4,9 +4,11 @@ import com.invex.employer.application.port.in.EmployerUseCase;
 import com.invex.employer.application.port.out.EmployerRepositoryPort;
 import com.invex.employer.domain.exception.EmployerException;
 import com.invex.employer.domain.model.Employer;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class EmployerService implements EmployerUseCase {
 
      private final EmployerRepositoryPort employerRepositoryPort;
@@ -23,7 +25,7 @@ public class EmployerService implements EmployerUseCase {
 
     @Override
     public List<Employer> getAll() {
-        return employerRepositoryPort.findAll();
+        return employerRepositoryPort.findAllActive();
     }
 
     @Override
@@ -69,16 +71,17 @@ public class EmployerService implements EmployerUseCase {
     }
     @Override
     public List<Employer> searchByName(String name) {
-        var employers = employerRepositoryPort.findByFirstNameContainingIgnoreCase(name);
+        var employers = employerRepositoryPort.searchActiveByName(name);
         if(employers.isEmpty()){
-            throw new EmployerException("Employer not found by name: " + name);
+            throw new EmployerException("Employer not found by name: " + name,
+                    EmployerException.Type.NOT_FOUND);
         }
         return employers;
     }
 
     @Override
     public Employer getEmployerById(Long id) {
-        return employerRepositoryPort.findById(id)
+        return employerRepositoryPort.findActiveById(id)
                 .orElseThrow(() -> new EmployerException(id));
     }
 }
