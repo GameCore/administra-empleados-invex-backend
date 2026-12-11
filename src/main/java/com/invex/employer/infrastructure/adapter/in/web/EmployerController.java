@@ -2,6 +2,7 @@ package com.invex.employer.infrastructure.adapter.in.web;
 
 import com.invex.employer.application.port.in.EmployerUseCase;
 import com.invex.employer.domain.model.Employer;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -42,7 +43,7 @@ public class EmployerController {
     }
 
     @PostMapping
-    public ResponseEntity<List<EmployerResponse>> create(@RequestBody List <EmployerRequest> requests) {
+    public ResponseEntity<List<EmployerResponse>> create(@Valid @RequestBody List <EmployerRequest> requests) {
         List<Employer> toCreate = requests.stream()
                 .map(this::toDomain)
                 .toList();
@@ -69,10 +70,7 @@ public class EmployerController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity deleteEmployerById(@PathVariable Long id){
-        var employ = employerUseCase.deleteById(id);
-        if (employ == null) {
-            return ResponseEntity.notFound().build();
-        }
+        employerUseCase.deleteById(id);
         return ResponseEntity.ok().build();
     }
 

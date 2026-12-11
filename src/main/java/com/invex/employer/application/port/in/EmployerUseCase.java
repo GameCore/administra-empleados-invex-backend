@@ -10,7 +10,7 @@ public interface EmployerUseCase {
     List<Employer> getAll();
     List<Employer> createAll(List<Employer> employer);
     Employer update(Long id, Employer employer);
-    Employer deleteById(Long id);
+    void deleteById(Long id);
     List<Employer> searchByName(String name);
     Employer getEmployerById(Long id);
 }

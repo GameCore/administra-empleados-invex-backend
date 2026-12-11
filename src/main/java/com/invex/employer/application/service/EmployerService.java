@@ -2,6 +2,8 @@ package com.invex.employer.application.service;
 
 import com.invex.employer.application.port.in.EmployerUseCase;
 import com.invex.employer.application.port.out.EmployerRepositoryPort;
+import com.invex.employer.domain.exception.EmployerException;
+import com.invex.employer.domain.exception.EmployerNotFoundException;
 import com.invex.employer.domain.model.Employer;
 
 import java.util.List;
@@ -48,18 +50,22 @@ public class EmployerService implements EmployerUseCase {
         return employerRepositoryPort.save(updated);
     }
     @Override
-    public Employer deleteById(Long id) {
-        return null;
+    public void deleteById(Long id) {
+        employerRepositoryPort.deleteById(id);
     }
 
     @Override
     public List<Employer> searchByName(String name) {
-        return List.of();
+        var employers = employerRepositoryPort.findByFirstNameContainingIgnoreCase(name);
+        if(employers.isEmpty()){
+            throw new EmployerException("Employer not found by name: " + name);
+        }
+        return employers;
     }
 
     @Override
     public Employer getEmployerById(Long id) {
         return employerRepositoryPort.findById(id)
-                .orElseThrow(() -> new RuntimeException("Employer not found with id: " + id));
+                .orElseThrow(() -> new EmployerException(id));
     }
 }
