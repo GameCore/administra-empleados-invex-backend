@@ -2,6 +2,8 @@ package com.invex.employer.infrastructure.adapter.in.web;
 
 import com.invex.employer.application.port.in.EmployerUseCase;
 import com.invex.employer.domain.model.Employer;
+import io.github.resilience4j.bulkhead.annotation.Bulkhead;
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +14,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@RestController("employees")
+@RestController
+@RequestMapping("/employees")
+@RateLimiter(name = "employerApi")
 public class EmployerController {
 
     private final EmployerUseCase employerUseCase;
@@ -22,6 +26,8 @@ public class EmployerController {
     }
 
     @GetMapping
+    @Bulkhead(name = "employerBulkhead")
+    @RateLimiter(name = "employerApi")
     public ResponseEntity<List<EmployerResponse>> getAll() {
         var employs  = employerUseCase.getAll();
         if (employs.isEmpty()) {
@@ -35,6 +41,8 @@ public class EmployerController {
     }
 
     @GetMapping("/{id}")
+    @Bulkhead(name = "employerBulkhead")
+    @RateLimiter(name = "employerApi")
     public ResponseEntity<EmployerResponse> getById(@PathVariable Long id) {
         var employer = employerUseCase.getEmployerById(id);
         if(employer == null){
@@ -45,6 +53,8 @@ public class EmployerController {
     }
 
     @PostMapping
+    @Bulkhead(name = "employerBulkhead")
+    @RateLimiter(name = "employerApi")
     public ResponseEntity<List<EmployerResponse>> create(@Valid @RequestBody List <EmployerRequest> requests) {
         List<Employer> toCreate = requests.stream()
                 .map(this::toDomain)
@@ -60,6 +70,8 @@ public class EmployerController {
     }
 
     @PutMapping("/{id}")
+    @Bulkhead(name = "employerBulkhead")
+    @RateLimiter(name = "employerApi")
     public ResponseEntity<EmployerResponse> updateByIdEmployer(@PathVariable Long id, @RequestBody EmployerRequest request) {
         var employer = toDomain(request);
      var employ = employerUseCase.update(id, employer);
@@ -72,12 +84,16 @@ public class EmployerController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
+    @Bulkhead(name = "employerBulkhead")
+    @RateLimiter(name = "employerApi")
     public ResponseEntity deleteEmployerById(@PathVariable Long id){
         employerUseCase.deleteById(id);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("/search")
+    @Bulkhead(name = "employerBulkhead")
+    @RateLimiter(name = "employerApi")
     public ResponseEntity searchByName(@RequestParam(required = true, defaultValue = "") String name){
         var employers = employerUseCase.searchByName(name);
         if(employers.isEmpty()){
