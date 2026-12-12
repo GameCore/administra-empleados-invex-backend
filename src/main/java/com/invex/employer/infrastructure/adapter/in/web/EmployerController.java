@@ -9,6 +9,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController("employees")
@@ -102,7 +103,7 @@ public class EmployerController {
                 request.female(),
                 request.dateBirth(),
                 request.position(),
-                LocalDate.now(),
+                LocalDateTime.now(),
                 true
         );
     }

@@ -1,6 +1,7 @@
 package com.invex.employer.infrastructure.adapter.in.web;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public record EmployerResponse(
         String firstName,
@@ -11,7 +12,7 @@ public record EmployerResponse(
         String female,
         LocalDate dateBirth,
         String position,
-        LocalDate registrationDate,
+        LocalDateTime registrationDate,
         Boolean state
 ) {
 }

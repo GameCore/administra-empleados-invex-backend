@@ -1,6 +1,7 @@
 package com.invex.employer.domain.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public record Employer(
         Long id,
@@ -12,7 +13,7 @@ public record Employer(
         String female,
         LocalDate dateBirth,
         String position,
-        LocalDate registrationDate,
+        LocalDateTime registrationDate,
         Boolean state
 ) {
     public boolean isLady() {

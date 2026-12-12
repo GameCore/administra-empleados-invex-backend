@@ -4,8 +4,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Entity
@@ -21,7 +23,8 @@ public class EmployerEntity {
     private String female;
     private LocalDate dateBirth;
     private String position;
-    private LocalDate registrationDate;
+    @CreationTimestamp
+    private LocalDateTime registrationDate;
     private Boolean state;
 
 
@@ -89,11 +92,11 @@ public class EmployerEntity {
         this.position = position;
     }
 
-    public LocalDate getRegistrationDate() {
+    public LocalDateTime getRegistrationDate() {
         return registrationDate;
     }
 
-    public void setRegistrationDate(LocalDate registrationDate) {
+    public void setRegistrationDate(LocalDateTime registrationDate) {
         this.registrationDate = registrationDate;
     }
 
