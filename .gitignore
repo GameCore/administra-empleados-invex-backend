@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+/private_rsa.pem
+/public_rsa.pem
+/logs/employer-api.log
