@@ -1,6 +1,7 @@
 package com.invex.employer;
 
 import com.invex.employer.application.port.out.EmployerRepositoryPort;
+import com.invex.employer.application.port.out.ExternalUserPort;
 import com.invex.employer.application.service.EmployerService;
 import com.invex.employer.domain.exception.EmployerException;
 import com.invex.employer.domain.model.Employer;
@@ -27,6 +28,10 @@ class EmployerServiceTest {
 
     @Mock
     private EmployerRepositoryPort employerRepositoryPort;
+
+    @Mock
+    private ExternalUserPort externalUserPort;
+
 
     @InjectMocks
     private EmployerService employerService;
@@ -170,6 +175,7 @@ class EmployerServiceTest {
         );
 
         when(employerRepositoryPort.findActiveById(1L)).thenReturn(Optional.of(mockEmployer));
+        when(externalUserPort.fetchPostById(1L)).thenReturn(Optional.empty());
 
         Employer result = employerService.getEmployerById(1L);
 
