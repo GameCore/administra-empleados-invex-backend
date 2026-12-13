@@ -2,19 +2,26 @@ package com.invex.employer.application.service;
 
 import com.invex.employer.application.port.in.EmployerUseCase;
 import com.invex.employer.application.port.out.EmployerRepositoryPort;
+import com.invex.employer.application.port.out.ExternalUserPort;
 import com.invex.employer.domain.exception.EmployerException;
 import com.invex.employer.domain.model.Employer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EmployerService implements EmployerUseCase {
+    private static final Logger log = LoggerFactory.getLogger(EmployerService.class);
 
      private final EmployerRepositoryPort employerRepositoryPort;
+     private final ExternalUserPort externalUserPort;
 
-    public EmployerService(EmployerRepositoryPort employerRepositoryPort){
+    public EmployerService(EmployerRepositoryPort employerRepositoryPort, ExternalUserPort externalUserPort){
         this.employerRepositoryPort = employerRepositoryPort;
+        this.externalUserPort = externalUserPort;
     }
 
 
@@ -81,6 +88,7 @@ public class EmployerService implements EmployerUseCase {
 
     @Override
     public Employer getEmployerById(Long id) {
+        externalUserPort.fetchPostById(id).ifPresent(externalUser -> log.info("External post fetched for id={}: {}", id, externalUser));
         return employerRepositoryPort.findActiveById(id)
                 .orElseThrow(() -> new EmployerException(id));
     }
