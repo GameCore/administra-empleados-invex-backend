@@ -34,3 +34,5 @@ build/
 /private_rsa.pem
 /public_rsa.pem
 /logs/employer-api.log
+/.env
+/logs/
