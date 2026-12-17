@@ -23,6 +23,9 @@ Desarrollar un microservicio que permita gestionar la información de los emplea
 
 El proyecto implementa una **arquitectura hexagonal (Ports and Adapters)**, que permite separar la lógica de negocio de la infraestructura, facilitando el mantenimiento, las pruebas y la integración con servicios externos.
 
+![Documentacion OpenAPI Definition](./images/img.png)
+
+
 ### Estructura y responsabilidades
 
 | Capa / Paquete | Responsabilidad |
@@ -562,6 +565,7 @@ El proyecto cuenta con una colección de solicitudes que permite validar las ope
 | DELETE | `/employees/{id}` | Realiza la eliminación lógica de un empleado. |
 | GET | `/employees/search?name={name}` | Busca empleados por nombre. |
 
+![Testing Postman](./images/img_1.png)
 ### 3. Pruebas de autenticación y autorización
 
 Se realizan solicitudes para verificar el mecanismo de seguridad implementado mediante Spring Security y JWT.
